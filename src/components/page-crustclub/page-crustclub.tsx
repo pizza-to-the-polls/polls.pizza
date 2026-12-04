@@ -2,6 +2,7 @@ import { Component, h, Host, Prop, State } from "@stencil/core";
 import { RouterHistory } from "@stencil/router";
 
 import { PizzaApi } from "../../api";
+import { referralFromQuery } from "../../util/referral";
 
 const AMOUNTS = [5, 10, 20];
 
@@ -18,7 +19,7 @@ export class PageCrustclub {
 
   public componentWillLoad() {
     document.title = `Crust Club | Pizza to the Polls`;
-    this.referral = this.history?.location.query.referral || "";
+    this.referral = referralFromQuery(this.history?.location?.query);
 
     const isPostDonate = !!this.history?.location.query.success;
     const amountDonatedUsd = this.history?.location.query.amount_usd ? parseFloat(this.history?.location.query.amount_usd as string) : null;

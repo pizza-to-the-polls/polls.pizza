@@ -1,6 +1,8 @@
 import { Component, h, Host, Prop } from "@stencil/core";
 import { RouterHistory } from "@stencil/router";
 
+import { referralFromQuery } from "../../util/referral";
+
 @Component({
   tag: "page-donate",
   styleUrl: "page-donate.scss",
@@ -28,7 +30,7 @@ export class PageDonate {
 
             <ui-card>
               <form-donate
-                referral={this.history?.location?.query?.referral}
+                referral={referralFromQuery(this.history?.location?.query)}
                 showConfirmation={!!(amountDonatedUsd && !!this.history?.location?.query?.success)}
                 initialDonationType={this.history?.location?.query?.type}
                 initialAmount={amountDonatedUsd}
