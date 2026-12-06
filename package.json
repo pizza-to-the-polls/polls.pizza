@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@rollup/plugin-replace": "^6.0.3",
-    "@stencil/core": "4.43.5",
+    "@stencil/core": "4.45.6",
     "@stencil/eslint-plugin": "^1.4.0",
     "@stencil/router": "^1.0.1",
     "@stencil/sass": "^2.0.4",
@@ -55,5 +55,8 @@
     "typescript": "^5.5.4",
     "typescript-eslint": "^8.16.0",
     "workbox-build": "^7.3.0"
+  },
+  "allowScripts": {
+    "puppeteer@26.0.0": true
   }
 }

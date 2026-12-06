@@ -31,7 +31,9 @@ describe("global styles: shadow-root stylesheet adoption (BUG-018)", () => {
   const mountApp = async () => {
     const pageErrors: string[] = [];
     const page = await newE2EPage();
-    page.on("pageerror", err => pageErrors.push(err.message));
+    page.on("pageerror", err =>
+      pageErrors.push(err instanceof Error ? err.message : String(err))
+    );
     await page.setContent(
       mockFetchScript({
         "/health": {
